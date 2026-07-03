@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 EduQuest - Plataforma Educacional</title>
+    <style>
+        /* ============================================
+                   RESET E VARIÁVEIS
+                   ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+        }
+
+        :root {
+            --bg-primary: #080c1a;
+            --bg-secondary: #0f1729;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-card-hover: rgba(255, 255, 255, 0.06);
+            --border-glass: rgba(255, 255, 255, 0.05);
+            --border-glass-hover: rgba(255, 255, 255, 0.1);
+
+            --purple: #7c6df0;
+            --purple-light: #9b8cf5;
+            --purple-glow: rgba(124, 109, 240, 0.12);
+            --gold: #f7c948;
+            --gold-light: #fad974;
+            --gold-glow: rgba(247, 201, 72, 0.12);
+            --green: #4ade80;
+            --green-glow: rgba(74, 222, 128, 0.1);
+            --pink: #f472b6;
+            --pink-glow: rgba(244, 114, 182, 0.1);
+            --blue: #60a5fa;
+            --blue-glow: rgba(96, 165, 250, 0.1);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: rgba(241, 245, 249, 0.55);
+            --text-muted: rgba(241, 245, 249, 0.25);
+
+            --shadow-sm: 0 4px 24px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 40px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 16px 60px rgba(0, 0, 0, 0.4);
+
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+
+            --transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============================================
+                   FUNDO COM GRADIENTES SUAVES
+                   ============================================ */
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-glow .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: floatOrb 25s infinite ease-in-out;
+        }
+
+        .bg-glow .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: -10%;
+            left: -5%;
+            background: radial-gradient(circle, rgba(124, 109, 240, 0.15), transparent 70%);
+            animation-delay: 0s;
+        }
+        .bg-glow .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -10%;
+            right: -5%;
+            background: radial-gradient(circle, rgba(247, 201, 72, 0.1), transparent 70%);
+            animation-delay: -8s;
+            animation-duration: 30s;
+        }
+        .bg-glow .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(244, 114, 182, 0.08), transparent 70%);
+            animation-delay: -15s;
+            animation-duration: 20s;
+        }
+
+        @keyframes floatOrb {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(40px, -30px) scale(1.05);
+            }
+            66% {
+                transform: translate(-30px, 20px) scale(0.95);
+            }
+        }
+
+        /* ============================================
+                   SCROLLBAR
+                   ============================================ */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--purple-light);
+        }
+
+        /* ============================================
+                   TELA DE LOGIN
+                   ============================================ */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.7s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(124, 109, 240, 0.1), transparent, rgba(247, 201, 72, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-card .logo {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .login-card .logo .icon {
+            font-size: 44px;
+            display: block;
+            margin-bottom: 8px;
+            animation: pulseLogo 3s ease-in-out infinite;
+        }
+        @keyframes pulseLogo {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        .login-card .logo h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .login-card .logo p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 4px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 15px;
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--purple);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 30px var(--purple-glow);
+        }
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+        .form-group select option {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--purple), var(--purple-light));
+            border: none;
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-login::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+            transition: 0.6s;
+        }
+        .btn-login:hover::after {
+            left: 100%;
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px var(--purple-glow);
+        }
+
+        .login-error {
+            background: rgba(244, 114, 182, 0.08);
+            border: 1px solid rgba(244, 114, 182, 0.15);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            color: var(--pink);
+            font-size: 13px;
+            text-align: center;
+            margin-top: 14px;
+            display: none;
+        }
+        .login-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+
+        /* ============================================
+                   APP CONTAINER
+                   ============================================ */
+        .app-container {
+            display: none;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 20px 24px 90px;
+            position: relative;
+            z-index: 1;
+        }
+        .app-container.active {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        /* ============================================
+                   HEADER
+                   ============================================ */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-glass);
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 14px;
+            transition: var(--transition);
+        }
+        .header-top:hover {
+            border-color: var(--border-glass-hover);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .user-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.06);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .user-avatar.student {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            box-shadow: 0 0 30px rgba(74, 222, 128, 0.12);
+        }
+        .user-avatar.teacher {
+            background: linear-gradient(135deg, #7c6df0, #5b21b6);
+            box-shadow: 0 0 30px rgba(124, 109, 240, 0.12);
+        }
+        .user-avatar.admin {
+            background: linear-gradient(135deg, #f7c948, #f59e0b);
+            box-shadow: 0 0 30px rgba(247, 201, 72, 0.12);
+        }
+
+        .user-info h2 {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .user-info .sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .profile-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 12px 3px 8px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .profile-badge.student {
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.15);
+            color: #4ade80;
+        }
+        .profile-badge.teacher {
+            background: rgba(124, 109, 240, 0.1);
+            border: 1px solid rgba(124, 109, 240, 0.15);
+            color: #7c6df0;
+        }
+        .profile-badge.admin {
+            background: rgba(247, 201, 72, 0.1);
+            border: 1px solid rgba(247, 201, 72, 0.15);
+            color: #f7c948;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .coins-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(247, 201, 72, 0.06);
+            padding: 6px 16px 6px 12px;
+            border-radius: 50px;
+            border: 1px solid rgba(247, 201, 72, 0.1);
+            transition: var(--transition);
+        }
+        .coins-display:hover {
+            border-color: rgba(247, 201, 72, 0.25);
+            box-shadow: 0 0 30px rgba(247, 201, 72, 0.05);
+        }
+        .coins-display .coin-icon {
+            font-size: 18px;
+        }
+        .coins-display .coin-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .coins-display .coin-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .btn-logout {
+            padding: 7px 16px;
+            background: rgba(244, 114, 182, 0.06);
+            border: 1px solid rgba(244, 114, 182, 0.1);
+            border-radius: 50px;
+            color: var(--pink);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+        .btn-logout:hover {
+            background: rgba(244, 114, 182, 0.12);
+            border-color: rgba(244, 114, 182, 0.2);
+        }
+
+        /* ============================================
+                   BOTÕES
+                   ============================================ */
+        .btn {
+            padding: 7px 18px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #7c6df0, #9b8cf5);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 30px rgba(124, 109, 240, 0.25);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4ade80, #22c55e);
+            color: #fff;
+        }
+        .btn-success:hover {
+            box-shadow: 0 8px 30px rgba(74, 222, 128, 0.25);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #f7c948, #fad974);
+            color: #080c1a;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 8px 30px rgba(247, 201, 72, 0.25);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #f472b6, #ec4899);
+            color: #fff;
+        }
+        .btn-danger:hover {
+            box-shadow: 0 8px 30px rgba(244, 114, 182, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border-glass);
+            color: var(--text-primary);
+        }
+        .btn-outline:hover {
+            border-color: var(--purple);
+            background: rgba(124, 109, 240, 0.06);
+        }
+
+        .btn-sm {
+            padding: 4px 12px;
+            font-size: 9px;
+        }
+        .btn-block {
+            width: 100%;
+        }
+
+        /* ============================================
+                   CARDS
+                   ============================================ */
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            transition: var(--transition);
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-glass-hover);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-full {
+            grid-column: 1 / -1;
+        }
+        .card-half {
+            grid-column: span 1;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .card-header h3 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+        }
+        .card-header h3 .emoji {
+            font-size: 16px;
+        }
+
+        .card-header .badge {
+            font-size: 9px;
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            color: var(--text-secondary);
+        }
+        .card-header .badge.green {
+            background: rgba(74, 222, 128, 0.08);
+            border-color: rgba(74, 222, 128, 0.12);
+            color: #4ade80;
+        }
+        .card-header .badge.gold {
+            background: rgba(247, 201, 72, 0.08);
+            border-color: rgba(247, 201, 72, 0.12);
+            color: #f7c948;
+        }
+        .card-header .badge.purple {
+            background: rgba(124, 109, 240, 0.08);
+            border-color: rgba(124, 109, 240, 0.12);
+            color: #9b8cf5;
+        }
+        .card-header .badge.pink {
+            background: rgba(244, 114, 182, 0.08);
+            border-color: rgba(244, 114, 182, 0.12);
+            color: #f472b6;
+        }
+
+        /* ============================================
+                   DASHBOARD GRID
+                   ============================================ */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ============================================
+                   NOTIFICAÇÕES - DESIGN REFINADO
+                   ============================================ */
+        .notifications-wrapper {
+            max-height: 280px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .notif-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            margin-bottom: 6px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--gold);
+            transition: var(--transition);
+            animation: slideIn 0.4s ease;
+            position: relative;
+        }
+
+        .notif-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .notif-item .n-icon {
+            font-size: 18px;
+            flex-shrink: 0;
+            width: 28px;
+            text-align: center;
+        }
+
+        .notif-item .n-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notif-item .n-content .n-text {
+            font-size: 13px;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .notif-item .n-content .n-text strong {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .notif-item .n-content .n-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 3px;
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .notif-item .n-content .n-meta .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .notif-item .n-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 4px;
+            transition: var(--transition);
+            opacity: 0;
+            flex-shrink: 0;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notif-item:hover .n-close {
+            opacity: 1;
+        }
+        .notif-item .n-close:hover {
+            color: var(--pink);
+            background: rgba(244, 114, 182, 0.08);
+        }
+
+        /* Tipos */
+        .notif-item.type-success {
+            border-left-color: #4ade80;
+        }
+        .notif-item.type-success .n-icon {
+            color: #4ade80;
+        }
+
+        .notif-item.type-warning {
+            border-left-color: #f7c948;
+        }
+        .notif-item.type-warning .n-icon {
+            color: #f7c948;
+        }
+
+        .notif-item.type-info {
+            border-left-color: #60a5fa;
+        }
+        .notif-item.type-info .n-icon {
+            color: #60a5fa;
+        }
+
+        .notif-item.type-danger {
+            border-left-color: #f472b6;
+        }
+        .notif-item.type-danger .n-icon {
+            color: #f472b6;
+        }
+
+        .notif-item.type-achievement {
+            border-left-color: #f7c948;
+            background: rgba(247, 201, 72, 0.04);
+        }
+        .notif-item.type-achievement .n-icon {
+            color: #f7c948;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-15px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .empty-notif {
+            text-align: center;
+            padding: 28px 20px;
+            color: var(--text-muted);
+        }
+        .empty-notif .empty-icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 8px;
+            opacity: 0.4;
+        }
+        .empty-notif .empty-text {
+            font-size: 13px;
+        }
+
+        .notif-counter {
+            background: var(--pink);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 50px;
+            margin-left: 4px;
+        }
+
+        /* ============================================
+                   MODAL DE RELATÓRIO DO ALUNO
+                   ============================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            max-width: 560px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px 36px;
+            animation: modalSlide 0.4s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(25px) scale(0.97);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .modal-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-header h2 .student-emoji {
+            font-size: 28px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 24px;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 4px 8px;
+            border-radius: 8px;
+        }
+        .modal-close:hover {
+            color: var(--pink);
+            background: rgba(244, 114, 182, 0.06);
+            transform: rotate(90deg);
+        }
+
+        .modal-body .report-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .modal-body .report-stat:last-child {
+            border-bottom: none;
+        }
+        .modal-body .report-stat .label {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        .modal-body .report-stat .value {
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .modal-body .report-stat .value.gold {
+            color: var(--gold);
+        }
+        .modal-body .report-stat .value.green {
+            color: #4ade80;
+        }
+        .modal-body .report-stat .value.pink {
+            color: #f472b6;
+        }
+        .modal-body .report-stat .value.purple {
+            color: #9b8cf5;
+        }
+
+        .modal-body .report-section {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-glass);
+        }
+        .modal-body .report-section h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .modal-body .badge-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .modal-body .badge-list .mini-badge {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 11px;
+            border: 1px solid var(--border-glass);
+        }
+        .modal-body .badge-list .mini-badge.unlocked {
+            border-color: rgba(247, 201, 72, 0.15);
+            background: rgba(247, 201, 72, 0.05);
+        }
+        .modal-body .badge-list .mini-badge.locked {
+            opacity: 0.25;
+        }
+
+        .modal-body .progress-report .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+        .modal-body .progress-report .progress-item .p-label {
+            font-size: 12px;
+            min-width: 70px;
+            color: var(--text-secondary);
+        }
+        .modal-body .progress-report .progress-item .p-bar {
+            flex: 1;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .modal-body .progress-report .progress-item .p-bar .p-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: width 0.8s ease;
+        }
+        .modal-body .progress-report .progress-item .p-value {
+            font-size: 12px;
+            font-weight: 600;
+            min-width: 36px;
+            text-align: right;
+        }
+
+        /* ============================================
+                   COMPONENTES
+                   ============================================ */
+
+        /* Metas */
+        .goal-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 10px;
+            border-left: 3px solid var(--gold);
+            transition: var(--transition);
+        }
+        .goal-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .goal-item .goal-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .goal-item .goal-title {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .goal-item .goal-reward {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .goal-item .goal-sub {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin: 3px 0 6px 0;
+        }
+        .goal-item .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+        .goal-item .progress-bar .fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+        .goal-item .goal-actions {
+            display: flex;
+            gap: 5px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+
+        /* Rankings */
+        .ranking-list {
+            list-style: none;
+        }
+        .ranking-list li {
+            display: flex;
+            align-items: center;
+            padding: 6px 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+            gap: 8px;
+            transition: var(--transition);
+            border-radius: 6px;
+        }
+        .ranking-list li:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        .ranking-list li:last-child {
+            border-bottom: none;
+        }
+        .ranking-list .pos {
+            font-weight: 800;
+            font-size: 14px;
+            width: 28px;
+            text-align: center;
+        }
+        .ranking-list .pos.gold {
+            color: var(--gold);
+        }
+        .ranking-list .pos.silver {
+            color: #94a3b8;
+        }
+        .ranking-list .pos.bronze {
+            color: #cd7f32;
+        }
+        .ranking-list .name {
+            flex: 1;
+            font-size: 13px;
+        }
+        .ranking-list .pts {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 12px;
+        }
+
+        .ranking-list .student-clickable {
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 1px 4px;
+            border-radius: 4px;
+        }
+        .ranking-list .student-clickable:hover {
+            background: rgba(124, 109, 240, 0.08);
+            color: var(--gold);
+        }
+
+        /* Medalhas */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 8px;
+        }
+        .badge-item {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 8px 4px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: default;
+        }
+        .badge-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .badge-item .icon {
+            font-size: 26px;
+            display: block;
+        }
+        .badge-item .bname {
+            font-size: 8px;
+            margin-top: 3px;
+            opacity: 0.6;
+            line-height: 1.2;
+        }
+        .badge-item.locked {
+            opacity: 0.15;
+            filter: grayscale(1);
+        }
+
+        /* Loja */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+        }
+        .shop-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px 8px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            border: 1px solid transparent;
+            transition: var(--transition);
+        }
+        .shop-item:hover {
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.04);
+            transform: translateY(-2px);
+        }
+        .shop-item .emoji {
+            font-size: 28px;
+        }
+        .shop-item .sname {
+            font-size: 11px;
+            font-weight: 600;
+            margin: 3px 0 2px 0;
+        }
+        .shop-item .sprice {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .shop-item .stype {
+            font-size: 8px;
+            opacity: 0.35;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* Relatórios (apenas professor/admin) */
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .report-item {
+            background: rgba(255, 255, 255, 0.02);
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .report-item:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .report-item .label {
+            font-size: 10px;
+            opacity: 0.4;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .report-item .value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+        .report-item .value.green {
+            color: #4ade80;
+        }
+        .report-item .value.gold {
+            color: var(--gold);
+        }
+        .report-item .value.pink {
+            color: #f472b6;
+        }
+        .report-item .value.purple {
+            color: #9b8cf5;
+        }
+        .report-item .change {
+            font-size: 10px;
+            opacity: 0.5;
+        }
+        .report-item .change.up {
+            color: #4ade80;
+        }
+        .report-item .change.down {
+            color: #f472b6;
+        }
+
+        /* Painel do Professor */
+        .online-stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .online-stats .stat {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .online-stats .stat strong {
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+
+        .online-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .student-chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 12px 4px 7px;
+            border-radius: 50px;
+            font-size: 11px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .student-chip.online {
+            background: rgba(74, 222, 128, 0.06);
+            border: 1px solid rgba(74, 222, 128, 0.08);
+            animation: pulseOnline 3s ease-in-out infinite;
+        }
+        .student-chip.offline {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.02);
+            opacity: 0.35;
+        }
+        .student-chip:hover {
+            transform: scale(1.04);
+            background: rgba(124, 109, 240, 0.06);
+        }
+        .student-chip .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .student-chip.online .dot {
+            background: #4ade80;
+            box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
+        }
+        .student-chip.offline .dot {
+            background: #475569;
+        }
+        .student-chip .points {
+            font-size: 9px;
+            opacity: 0.4;
+            margin-left: 2px;
+        }
+
+        @keyframes pulseOnline {
+            0%,
+            100% {
+                box-shadow: 0 0 8px rgba(74, 222, 128, 0.03);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(74, 222, 128, 0.06);
+            }
+        }
+
+        .teacher-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        /* ============================================
+                   BOTÃO FLUTUANTE
+                   ============================================ */
+        .fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border: none;
+            font-size: 24px;
+            font-weight: 900;
+            color: #080c1a;
+            box-shadow: 0 8px 40px rgba(247, 201, 72, 0.15);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 12px 50px rgba(247, 201, 72, 0.25);
+        }
+
+        /* ============================================
+                   CONFETES
+                   ============================================ */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            animation: confettiFall 2.6s ease-in forwards;
+            z-index: 9999;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(-50px) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(110vh) rotate(720deg) scale(0.2);
+            }
+        }
+
+        /* ============================================
+                   RESPONSIVIDADE
+                   ============================================ */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-top {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+            .header-left {
+                flex-wrap: wrap;
+            }
+            .header-right {
+                justify-content: space-between;
+            }
+            .coins-display .coin-value {
+                font-size: 18px;
+            }
+            .login-card {
+                padding: 28px 20px;
+            }
+            .modal-content {
+                padding: 20px 18px;
+                margin: 10px;
+            }
+            .online-stats {
+                gap: 8px;
+            }
+            .report-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .shop-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .app-container {
+                padding: 14px 14px 80px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .report-grid {
+                grid-template-columns: 1fr;
+            }
+            .shop-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .badges-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .login-card {
+                padding: 20px 14px;
+            }
+            .login-card .logo h1 {
+                font-size: 26px;
+            }
+            .modal-content {
+                padding: 16px 14px;
+            }
+            .modal-header h2 {
+                font-size: 17px;
+            }
+        }
+
+        /* ============================================
+                   UTILITÁRIOS
+                   ============================================ */
+        .hidden {
+            display: none !important;
+        }
+        .mt-10 {
+            margin-top: 10px;
+        }
+        .mb-10 {
+            margin-bottom: 10px;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-secondary {
+            color: var(--text-secondary);
+        }
+        .text-sm {
+            font-size: 13px;
+        }
+        .text-xs {
+            font-size: 11px;
+        }
+        .fw-700 {
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== FUNDO ===== -->
+    <div class="bg-glow">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== TELA DE LOGIN ===== -->
+    <!-- ============================================================ -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-card">
+            <div class="logo">
+                <span class="icon">🚀</span>
+                <h1>EduQuest</h1>
+                <p>Plataforma Educacional Gamificada</p>
+            </div>
+
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>👤 Nome</label>
+                    <input type="text" id="loginName" placeholder="Digite seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label>📧 E-mail</label>
+                    <input type="email" id="loginEmail" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>🔒 Senha</label>
+                    <input type="password" id="loginPassword" placeholder="Mínimo 6 caracteres" minlength="6" required>
+                </div>
+                <div class="form-group">
+                    <label>🎯 Perfil</label>
+                    <select id="loginProfile" required>
+                        <option value="">Selecione...</option>
+                        <option value="student">🎓 Aluno</option>
+                        <option value="teacher">👨‍🏫 Professor</option>
+                        <option value="admin">⚙️ Admin</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-login">🚀 Entrar</button>
+                <div class="login-error" id="loginError">⚠️ Preencha todos os campos!</div>
+            </form>
+            <div class="login-footer">Versão Demo • Dados simulados</div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== APP PRINCIPAL ===== -->
+    <!-- ============================================================ -->
+    <div class="app-container" id="appContainer">
+
+        <!-- ===== HEADER ===== -->
+        <header class="header-top">
+            <div class="header-left">
+                <div class="user-avatar" id="userAvatar">👤</div>
+                <div class="user-info">
+                    <h2 id="userNameDisplay">Usuário</h2>
+                    <div class="sub">
+                        <span id="userRoleDisplay">Aluno</span>
+                        <span>•</span>
+                        <span>Turma 9A</span>
+                    </div>
+                </div>
+                <span class="profile-badge" id="profileBadge">🎓 ALUNO</span>
+            </div>
+            <div class="header-right">
+                <div class="coins-display">
+                    <span class="coin-icon">🪙</span>
+                    <span class="coin-value" id="totalCoins">1.247</span>
+                    <span class="coin-label">Q$</span>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">🚪 Sair</button>
+            </div>
+        </header>
+
+        <!-- ===== DASHBOARD ===== -->
+        <div class="dashboard-grid" id="dashboardGrid">
+
+            <!-- ===== 1. PAINEL DO PROFESSOR ===== -->
+            <section class="card card-full" id="teacherPanel">
+                <div class="card-header">
+                    <h3><span class="emoji">📊</span> Monitoramento <span class="badge green">AO VIVO</span></h3>
+                </div>
+                <div class="online-stats">
+                    <span class="stat">🟢 Online: <strong id="onlineCount">0</strong></span>
+                    <span class="stat">⚡ Engajamento: <strong id="engagementAvg">0%</strong></span>
+                    <span class="stat">👥 Total: <strong id="totalStudents">0</strong></span>
+                </div>
+                <div class="online-list" id="onlineStudents"></div>
+                <div class="teacher-actions">
+                    <button class="btn btn-primary" onclick="ajustarAtividade()">🎯 Ajustar</button>
+                    <button class="btn btn-success" onclick="simularCheckin()">✅ Check-in</button>
+                    <button class="btn btn-outline" onclick="simularPresencaAleatoria()">🔄 Simular</button>
+                </div>
+            </section>
+
+            <!-- ===== 2. METAS ===== -->
+            <section class="card card-half">
+                <div class="card-header">
+                    <h3><span class="emoji">🎯</span> Metas <span class="badge gold">ATIVAS</span></h3>
+                    <button class="btn btn-primary btn-sm" onclick="criarMeta()">+ Nova</button>
+                </div>
+                <div id="goalsContainer"></div>
+            </section>
+
+            <!-- ===== 3. RANKING TURMAS ===== -->
+            <section class="card card-half">
+                <div class="card-header">
+                    <h3><span class="emoji">🏆</span> Turmas <span class="badge gold">MENSAL</span></h3>
+                </div>
+                <ul class="ranking-list" id="classRanking"></ul>
+                <div class="text-center text-xs text-secondary mt-10">Atualizado em tempo real</div>
+            </section>
+
+            <!-- ===== 4. RANKING INDIVIDUAL ===== -->
+            <section class="card card-half">
+                <div class="card-header">
+                    <h3><span class="emoji">🥇</span> Top Alunos <span class="badge purple">MÊS</span></h3>
+                </div>
+                <ul class="ranking-list" id="studentRanking"></ul>
+            </section>
+
+            <!-- ===== 5. MEDALHAS ===== -->
+            <section class="card card-half">
+                <div class="card-header">
+                    <h3><span class="emoji">🏅</span> Medalhas <span class="badge gold" id="badgeCounter">0/12</span></h3>
+                </div>
+                <div class="badges-grid" id="badgesContainer"></div>
+            </section>
+
+            <!-- ===== 6. LOJA ===== -->
+            <section class="card card-half">
+                <div class="card-header">
+                    <h3><span class="emoji">🛒</span> Loja <span class="badge green">RESGATE</span></h3>
+                </div>
+                <div class="shop-grid" id="shopContainer"></div>
+            </section>
+
+            <!-- ===== 7. NOTIFICAÇÕES - NOVO DESIGN ===== -->
+            <section class="card card-full">
+                <div class="card-header">
+                    <h3>
+                        <span class="emoji">🔔</span> Notificações
+                        <span class="badge pink" id="notifBadge">0</span>
+                    </h3>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn btn-outline btn-sm" onclick="limparNotificacoes()">🗑️</button>
+                        <button class="btn btn-gold btn-sm" onclick="simularNotificacao()">+ Nova</button>
+                    </div>
+                </div>
+                <div class="notifications-wrapper" id="notificationsContainer">
+                    <div class="empty-notif">
+                        <span class="empty-icon">🔕</span>
+                        <span class="empty-text">Nenhuma notificação</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 8. RELATÓRIOS (APENAS PROFESSOR/ADMIN) ===== -->
+            <section class="card card-full" id="reportSection">
+                <div class="card-header">
+                    <h3><span class="emoji">📈</span> Relatório Geral <span class="badge purple">ANALYTICS</span></h3>
+                </div>
+                <div class="report-grid">
+                    <div class="report-item">
+                        <div class="label">📊 Frequência</div>
+                        <div class="value green" id="reportFreq">94%</div>
+                        <div class="change up">↑ 3% este mês</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="label">📝 Tarefas</div>
+                        <div class="value gold" id="reportTasks">287</div>
+                        <div class="change up">↑ 12% este mês</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="label">🪙 Moedas</div>
+                        <div class="value gold" id="reportCoins">4.532</div>
+                        <div class="change up">↑ 8% este mês</div>
+                    </div>
+                    <div class="report-item">
+                        <div class="label">⚠️ Risco</div>
+                        <div class="value pink" id="reportRisk">3</div>
+                        <div class="change down">↓ 2 esta semana</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-block" id="reportBtn" onclick="gerarRelatorioGeral()">
+                    📄 Baixar Relatório Geral
+                </button>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- ===== MODAL DE RELATÓRIO DO ALUNO ===== -->
+    <!-- ============================================================ -->
+    <div class="modal-overlay" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>
+                    <span class="student-emoji" id="modalStudentEmoji">🎓</span>
+                    <span id="modalStudentName">Aluno</span>
+                </h2>
+                <button class="modal-close" onclick="fecharModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== BOTÃO FLUTUANTE ===== -->
+    <button class="fab" id="fabButton" onclick="acaoRapida()">⚡</button>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT ===== -->
+    <!-- ============================================================ -->
+    <script>
+        // ================================================================
+        // 1. ESTADO GLOBAL
+        // ================================================================
+        const AppState = {
+            currentUser: {
+                name: '',
+                email: '',
+                profile: '',
+                avatar: '👤'
+            },
+            students: [
+                { id: 1, name: 'João Silva', online: true, points: 320, badges: ['Matemático', 'Leitor'] },
+                { id: 2, name: 'Maria Oliveira', online: true, points: 450, badges: ['Historiador', 'Cientista'] },
+                { id: 3, name: 'Pedro Santos', online: false, points: 180, badges: ['Atleta'] },
+                { id: 4, name: 'Ana Costa', online: true, points: 390, badges: ['Artista', 'Música'] },
+                { id: 5, name: 'Lucas Pereira', online: false, points: 95, badges: [] },
+                { id: 6, name: 'Beatriz Lima', online: true, points: 510, badges: ['Líder', 'Comunicador'] },
+                { id: 7, name: 'Rafael Alves', online: true, points: 275, badges: ['Programador'] },
+                { id: 8, name: 'Camila Rocha', online: false, points: 160, badges: ['Leitor'] },
+            ],
+            goals: [
+                { id: 1, title: 'Resolver 10 Equações', subject: 'Matemática', progress: 70, reward: 50,
+                deadline: '10/07' },
+                { id: 2, title: 'Ler 3 Livros', subject: 'Português', progress: 33, reward: 40, deadline: '20/07' },
+                { id: 3, title: 'Experiência de Química', subject: 'Ciências', progress: 90, reward: 60,
+                deadline: '05/07' },
+            ],
+            shopItems: [
+                { id: 1, name: 'Lanche Extra', price: 50, type: 'Físico', emoji: '🍕' },
+                { id: 2, name: 'Fila Preferencial', price: 120, type: 'Físico', emoji: '👑' },
+                { id: 3, name: 'Professor por um Dia', price: 300, type: 'Físico', emoji: '📚' },
+                { id: 4, name: 'Passeio Virtual 3D', price: 80, type: 'Virtual', emoji: '🌍' },
+                { id: 5, name: 'Aula na Quadra', price: 150, type: 'Físico', emoji: '⚽' },
+            ],
+            badges: [
+                { id: 1, name: 'Matemático', icon: '🧮', unlocked: true },
+                { id: 2, name: 'Leitor', icon: '📖', unlocked: true },
+                { id: 3, name: 'Cientista', icon: '🔬', unlocked: false },
+                { id: 4, name: 'Historiador', icon: '🏛️', unlocked: true },
+                { id: 5, name: 'Atleta', icon: '🏃', unlocked: false },
+                { id: 6, name: 'Artista', icon: '🎨', unlocked: false },
+                { id: 7, name: 'Música', icon: '🎵', unlocked: false },
+                { id: 8, name: 'Líder', icon: '🌟', unlocked: true },
+                { id: 9, name: 'Comunicador', icon: '💬', unlocked: false },
+                { id: 10, name: 'Programador', icon: '💻', unlocked: false },
+                { id: 11, name: 'Fênix', icon: '🔥', unlocked: false },
+                { id: 12, name: 'Explorador', icon: '🗺️', unlocked: false },
+            ],
+            classRanking: [
+                { name: '9A', points: 1247 },
+                { name: '9B', points: 980 },
+                { name: '8C', points: 850 },
+                { name: '7A', points: 720 },
+                { name: '6B', points: 640 },
+            ],
+            totalCoins: 1247,
+            notifications: [],
+            nextGoalId: 100,
+            notifIdCounter: 0,
+        };
+
+        // ================================================================
+        // 2. NOTIFICAÇÕES
+        // ================================================================
+
+        function addNotification(message, type = 'info') {
+            const id = ++AppState.notifIdCounter;
+            const time = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+            AppState.notifications.unshift({ id, message, type, time, timestamp: Date.now() });
+
+            if (AppState.notifications.length > 50) AppState.notifications.pop();
+
+            renderNotifications();
+            updateNotifBadge();
+        }
+
+        function renderNotifications() {
+            const container = document.getElementById('notificationsContainer');
+
+            if (AppState.notifications.length === 0) {
+                container.innerHTML = `
+                            <div class="empty-notif">
+                                <span class="empty-icon">🔕</span>
+                                <span class="empty-text">Nenhuma notificação</span>
+                            </div>
+                        `;
+                return;
+            }
+
+            container.innerHTML = '';
+            AppState.notifications.forEach(notif => {
+                const div = document.createElement('div');
+                div.className = `notif-item type-${notif.type}`;
+
+                const icons = {
+                    success: '✅',
+                    warning: '⚠️',
+                    info: 'ℹ️',
+                    danger: '❌',
+                    achievement: '🏅'
+                };
+
+                const timeAgo = formatarTempo(notif.timestamp);
+
+                div.innerHTML = `
+                            <span class="n-icon">${icons[notif.type] || 'ℹ️'}</span>
+                            <div class="n-content">
+                                <div class="n-text">${notif.message}</div>
+                                <div class="n-meta">
+                                    <span>🕐 ${notif.time}</span>
+                                    <span class="dot"></span>
+                                    <span>${timeAgo}</span>
+                                </div>
+                            </div>
+                            <button class="n-close" onclick="removerNotificacao(${notif.id})">✕</button>
+                        `;
+                container.appendChild(div);
+            });
+        }
+
+        function formatarTempo(timestamp) {
+            const diff = Date.now() - timestamp;
+            const minutos = Math.floor(diff / 60000);
+            if (minutos < 1) return 'agora';
+            if (minutos < 60) return `${minutos}min`;
+            const horas = Math.floor(minutos / 60);
+            if (horas < 24) return `${horas}h`;
+            return `${Math.floor(horas / 24)}d`;
+        }
+
+        function removerNotificacao(id) {
+            AppState.notifications = AppState.notifications.filter(n => n.id !== id);
+            renderNotifications();
+            updateNotifBadge();
+        }
+
+        function limparNotificacoes() {
+            if (AppState.notifications.length === 0) return;
+            if (confirm('Limpar todas as notificações?')) {
+                AppState.notifications = [];
+                renderNotifications();
+                updateNotifBadge();
+                addNotification('🗑️ Notificações limpas', 'info');
+            }
+        }
+
+        function updateNotifBadge() {
+            const badge = document.getElementById('notifBadge');
+            const count = AppState.notifications.length;
+            badge.textContent = count || '0';
+            badge.style.background = count > 0 ? 'rgba(244, 114, 182, 0.12)' : 'rgba(255,255,255,0.04)';
+        }
+
+        // ================================================================
+        // 3. MODAL - RELATÓRIO INDIVIDUAL
+        // ================================================================
+
+        function abrirRelatorioAluno(studentId) {
+            if (AppState.currentUser.profile === 'student') {
+                addNotification('🔒 Apenas professores e admins', 'warning');
+                return;
+            }
+
+            const student = AppState.students.find(s => s.id === studentId);
+            if (!student) return;
+
+            document.getElementById('modalStudentName').textContent = student.name;
+            document.getElementById('modalStudentEmoji').textContent = student.online ? '🟢' : '⚪';
+
+            const body = document.getElementById('modalBody');
+            const allBadges = AppState.badges;
+            const studentBadges = allBadges.filter(b => student.badges.includes(b.name));
+
+            body.innerHTML = `
+                        <div class="report-stat">
+                            <span class="label">🪙 Moedas</span>
+                            <span class="value gold">${student.points} Q$</span>
+                        </div>
+                        <div class="report-stat">
+                            <span class="label">📊 Status</span>
+                            <span class="value ${student.online ? 'green' : 'pink'}">${student.online ? '🟢 Online' : '⚪ Offline'}</span>
+                        </div>
+                        <div class="report-stat">
+                            <span class="label">🏅 Medalhas</span>
+                            <span class="value purple">${studentBadges.length}/${allBadges.length}</span>
+                        </div>
+
+                        <div class="report-section">
+                            <h4>🏅 Medalhas</h4>
+                            <div class="badge-list">
+                                ${allBadges.map(b => `
+                                    <span class="mini-badge ${student.badges.includes(b.name) ? 'unlocked' : 'locked'}">
+                                        ${b.icon} ${b.name}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="report-section">
+                            <h4>📈 Progresso</h4>
+                            <div class="progress-report">
+                                ${AppState.goals.map(g => `
+                                    <div class="progress-item">
+                                        <span class="p-label">${g.subject}</span>
+                                        <div class="p-bar">
+                                            <div class="p-fill" style="width:${Math.min(g.progress + Math.floor(Math.random()*20-10), 100)}%;"></div>
+                                        </div>
+                                        <span class="p-value">${Math.min(g.progress + Math.floor(Math.random()*20-10), 100)}%</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="report-section" style="margin-top:14px; padding-top:14px;">
+                            <button class="btn btn-primary btn-block" onclick="gerarRelatorioIndividual(${student.id})">
+                                📄 Baixar Relatório
+                            </button>
+                        </div>
+                    `;
+
+            document.getElementById('studentModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function fecharModal() {
+            document.getElementById('studentModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function gerarRelatorioIndividual(studentId) {
+            const student = AppState.students.find(s => s.id === studentId);
+            if (!student) return;
+
+            const badges = AppState.badges.filter(b => student.badges.includes(b.name));
+
+            alert(
+                `📄 RELATÓRIO - ${student.name}\n\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `📊 DADOS\n` +
+                `• Nome: ${student.name}\n` +
+                `• Status: ${student.online ? 'Online' : 'Offline'}\n` +
+                `• Moedas: ${student.points} Q$\n` +
+                `• Medalhas: ${badges.length}/${AppState.badges.length}\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `🏅 MEDALHAS\n` +
+                `${badges.length > 0 ? badges.map(b => `• ${b.icon} ${b.name}`).join('\n') : '• Nenhuma'}\n` +
+                `━━━━━━━━━━━━━━━━━━━━━━\n` +
+                `💾 ${Date.now()}`
+            );
+
+            addNotification(`📄 Relatório de ${student.name} baixado`, 'success');
+            fecharModal();
+        }
+
+        // ================================================================
+        // 4. RENDERIZAÇÕES
+        // ================================================================
+
+        function renderOnlineStudents() {
+            const container = document.getElementById('onlineStudents');
+            const online = AppState.students.filter(s => s.online);
+            const total = AppState.students.length;
+
+            document.getElementById('onlineCount').textContent = online.length;
+            document.getElementById('totalStudents').textContent = total;
+            document.getElementById('engagementAvg').textContent =
+                total > 0 ? Math.round((online.length / total) * 100) + '%' : '0%';
+
+            container.innerHTML = '';
+            const sorted = [...AppState.students].sort((a, b) => a.online === b.online ? 0 : a.online ? -1 : 1);
+
+            const isTeacher = AppState.currentUser.profile !== 'student';
+
+            sorted.forEach(student => {
+                const div = document.createElement('div');
+                div.className = `student-chip ${student.online ? 'online' : 'offline'}`;
+                div.innerHTML = `
+                            <span class="dot"></span>
+                            ${student.name}
+                            <span class="points">${student.points} Q$</span>
+                            ${student.online ? '🟢' : '⚪'}
+                        `;
+                if (isTeacher) {
+                    div.style.cursor = 'pointer';
+                    div.title = 'Ver relatório';
+                    div.onclick = () => abrirRelatorioAluno(student.id);
+                }
+                container.appendChild(div);
+            });
+        }
+
+        function renderGoals() {
+            const container = document.getElementById('goalsContainer');
+            container.innerHTML = '';
+
+            if (AppState.goals.length === 0) {
+                container.innerHTML =
+                    '<div class="text-center text-secondary text-sm" style="padding:16px;">🎯 Nenhuma meta</div>';
+                return;
+            }
+
+            AppState.goals.forEach(goal => {
+                const div = document.createElement('div');
+                div.className = 'goal-item';
+                div.innerHTML = `
+                            <div class="goal-top">
+                                <span class="goal-title">${goal.title}</span>
+                                <span class="goal-reward">+${goal.reward} Q$</span>
+                            </div>
+                            <div class="goal-sub">${goal.subject} • ${goal.deadline}</div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width:${goal.progress}%;"></div>
+                            </div>
+                            <div class="text-xs text-secondary">${goal.progress}%</div>
+                            <div class="goal-actions">
+                                <button class="btn btn-success btn-sm" onclick="atualizarProgresso(${goal.id})">+10%</button>
+                                <button class="btn btn-gold btn-sm" onclick="concluirMeta(${goal.id})">Concluir</button>
+                                <button class="btn btn-danger btn-sm" onclick="removerMeta(${goal.id})">✕</button>
+                            </div>
+                        `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderRankings() {
+            const classContainer = document.getElementById('classRanking');
+            classContainer.innerHTML = '';
+            const sortedClasses = [...AppState.classRanking].sort((a, b) => b.points - a.points);
+            sortedClasses.forEach((cls, index) => {
+                const li = document.createElement('li');
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index+1}º`;
+                li.innerHTML = `
+                            <span class="pos ${index === 0 ? 'gold' : index === 1 ? 'silver' : index === 2 ? 'bronze' : ''}">${medal}</span>
+                            <span class="name">${cls.name}</span>
+                            <span class="pts">${cls.points} Q$</span>
+                        `;
+                classContainer.appendChild(li);
+            });
+
+            const studentContainer = document.getElementById('studentRanking');
+            studentContainer.innerHTML = '';
+            const sortedStudents = [...AppState.students].sort((a, b) => b.points - a.points).slice(0, 10);
+            const isTeacher = AppState.currentUser.profile !== 'student';
+
+            sortedStudents.forEach((student, index) => {
+                const li = document.createElement('li');
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index+1}º`;
+                const posClass = index === 0 ? 'gold' : index === 1 ? 'silver' : index === 2 ? 'bronze' : '';
+
+                const nameHtml = isTeacher ?
+                    `<span class="student-clickable" onclick="abrirRelatorioAluno(${student.id})" title="Ver relatório">${student.name}</span>` :
+                    student.name;
+
+                li.innerHTML = `
+                            <span class="pos ${posClass}">${medal}</span>
+                            <span class="name">${nameHtml} ${student.online ? '🟢' : ''}</span>
+                            <span class="pts">${student.points} Q$</span>
+                        `;
+                studentContainer.appendChild(li);
+            });
+        }
+
+        function renderBadges() {
+            const container = document.getElementById('badgesContainer');
+            container.innerHTML = '';
+            AppState.badges.forEach(badge => {
+                const div = document.createElement('div');
+                div.className = `badge-item ${badge.unlocked ? '' : 'locked'}`;
+                div.innerHTML = `
+                            <span class="icon">${badge.icon}</span>
+                            <span class="bname">${badge.name}</span>
+                            ${badge.unlocked ? '✅' : '🔒'}
+                        `;
+                container.appendChild(div);
+            });
+
+            const unlocked = AppState.badges.filter(b => b.unlocked).length;
+            document.getElementById('badgeCounter').textContent = `${unlocked}/${AppState.badges.length}`;
+        }
+
+        function renderShop() {
+            const container = document.getElementById('shopContainer');
+            container.innerHTML = '';
+            AppState.shopItems.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'shop-item';
+                div.innerHTML = `
+                            <div class="emoji">${item.emoji}</div>
+                            <div class="sname">${item.name}</div>
+                            <div class="sprice">${item.price} Q$</div>
+                            <div class="stype">${item.type}</div>
+                            <button class="btn btn-gold btn-sm" style="margin-top:6px; width:100%;" onclick="comprarItem(${item.id})">
+                                Comprar
+                            </button>
+                        `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateCoins() {
+            document.getElementById('totalCoins').textContent = AppState.totalCoins;
+        }
+
+        function updateUserProfile() {
+            const user = AppState.currentUser;
+            document.getElementById('userNameDisplay').textContent = user.name || 'Usuário';
+            document.getElementById('userAvatar').textContent = user.avatar || '👤';
+            document.getElementById('userAvatar').className = `user-avatar ${user.profile}`;
+
+            const roleMap = { student: '🎓 Aluno', teacher: '👨‍🏫 Professor', admin: '⚙️ Admin' };
+            document.getElementById('userRoleDisplay').textContent = roleMap[user.profile] || 'Aluno';
+
+            const badge = document.getElementById('profileBadge');
+            badge.className = `profile-badge ${user.profile}`;
+            badge.textContent = user.profile === 'student' ? '🎓 ALUNO' :
+                user.profile === 'teacher' ? '👨‍🏫 PROFESSOR' :
+                '⚙️ ADMIN';
+
+            const grid = document.getElementById('dashboardGrid');
+            grid.className = 'dashboard-grid';
+            if (user.profile === 'student') grid.classList.add('student-dashboard');
+            else if (user.profile === 'teacher') grid.classList.add('teacher-dashboard');
+            else if (user.profile === 'admin') grid.classList.add('admin-dashboard');
+
+            // Painel do professor - só para professor/admin
+            document.getElementById('teacherPanel').style.display =
+                user.profile === 'student' ? 'none' : 'block';
+
+            // Relatórios - só para professor/admin
+            const reportSection = document.getElementById('reportSection');
+            if (user.profile === 'student') {
+                reportSection.style.display = 'none';
+            } else {
+                reportSection.style.display = 'block';
+                document.getElementById('reportBtn').textContent = '📄 Baixar Relatório Geral';
+            }
+        }
+
+        // ================================================================
+        // 5. INTERAÇÕES
+        // ================================================================
+
+        function atualizarProgresso(goalId) {
+            const goal = AppState.goals.find(g => g.id === goalId);
+            if (goal && goal.progress < 100) {
+                goal.progress = Math.min(100, goal.progress + 10);
+                if (goal.progress === 100) {
+                    AppState.totalCoins += goal.reward;
+                    addNotification(`🎉 "${goal.title}" concluída! +${goal.reward} Q$`, 'achievement');
+                    soltarConfetes();
+                    verificarMedalhas();
+                } else {
+                    addNotification(`📈 "${goal.title}" ${goal.progress}%`, 'info');
+                }
+                renderGoals();
+                updateCoins();
+                renderRankings();
+            }
+        }
+
+        function concluirMeta(goalId) {
+            const goal = AppState.goals.find(g => g.id === goalId);
+            if (goal && goal.progress < 100) {
+                const bonus = Math.floor((100 - goal.progress) / 10) * 5;
+                goal.progress = 100;
+                AppState.totalCoins += goal.reward + bonus;
+                addNotification(`🏁 "${goal.title}" concluída! +${goal.reward + bonus} Q$`, 'achievement');
+                soltarConfetes();
+                verificarMedalhas();
+                renderGoals();
+                updateCoins();
+                renderRankings();
+
+                setTimeout(() => {
+                    AppState.goals = AppState.goals.filter(g => g.id !== goalId);
+                    renderGoals();
+                }, 1800);
+            }
+        }
+
+        function removerMeta(goalId) {
+            if (confirm('Remover esta meta?')) {
+                AppState.goals = AppState.goals.filter(g => g.id !== goalId);
+                renderGoals();
+                addNotification(`🗑️ Meta removida`, 'danger');
+            }
+        }
+
+        function criarMeta() {
+            const title = prompt('📝 Título:');
+            if (!title) return;
+            const subject = prompt('📚 Matéria:');
+            if (!subject) return;
+            const reward = parseInt(prompt('💰 Recompensa:')) || 30;
+
+            AppState.goals.push({
+                id: AppState.nextGoalId++,
+                title,
+                subject,
+                progress: 0,
+                reward,
+                deadline: new Date().toLocaleDateString('pt-BR')
+            });
+            renderGoals();
+            addNotification(`📌 Nova meta: "${title}"`, 'success');
+        }
+
+        function comprarItem(itemId) {
+            const item = AppState.shopItems.find(i => i.id === itemId);
+            if (!item) return;
+
+            if (AppState.totalCoins >= item.price) {
+                AppState.totalCoins -= item.price;
+                addNotification(`🛒 "${item.name}" comprado por ${item.price} Q$`, 'success');
+                updateCoins();
+                renderShop();
+                soltarConfetes();
+
+                if (item.type === 'Físico') {
+                    setTimeout(() => {
+                        addNotification(`📦 "${item.name}" na secretaria!`, 'info');
+                    }, 1000);
+                }
+            } else {
+                addNotification(`❌ Moedas insuficientes`, 'danger');
+            }
+        }
+
+        function ajustarAtividade() {
+            const subject = prompt('🔧 Matéria:');
+            if (subject) {
+                addNotification(`🎯 Desafio de ${subject} lançado!`, 'warning');
+                AppState.goals.push({
+                    id: AppState.nextGoalId++,
+                    title: `Desafio: ${subject}`,
+                    subject: subject,
+                    progress: 0,
+                    reward: 45,
+                    deadline: new Date(Date.now() + 5 * 86400000).toLocaleDateString('pt-BR')
+                });
+                renderGoals();
+                soltarConfetes();
+            }
+        }
+
+        function simularCheckin() {
+            AppState.students.forEach(s => s.online = true);
+            renderOnlineStudents();
+            addNotification('✅ Check-in em massa realizado!', 'success');
+            const bonus = AppState.students.length * 2;
+            AppState.totalCoins += bonus;
+            updateCoins();
+            addNotification(`🪙 +${bonus} Q$ por frequência!`, 'success');
+        }
+
+        function simularPresencaAleatoria() {
+            AppState.students.forEach(s => s.online = Math.random() > 0.35);
+            renderOnlineStudents();
+            const online = AppState.students.filter(s => s.online).length;
+            addNotification(`🔄 ${online}/${AppState.students.length} online`, 'info');
+        }
+
+        function simularNotificacao() {
+            const messages = [
+                { text: '🚀 Novo desafio: "Quiz de Ciências"!', type: 'info' },
+                { text: '🏅 João conquistou medalha "Explorador"!', type: 'achievement' },
+                { text: '📈 Turma 9A subiu para 1º lugar!', type: 'success' },
+                { text: '🎯 Meta "Equações" a 10% de concluir!', type: 'warning' },
+                { text: '💪 5 alunos completaram todas as tarefas!', type: 'success' },
+                { text: '🌟 Maria ganhou 30 Q$ por engajamento!', type: 'achievement' },
+                { text: '📚 Novos livros na biblioteca virtual!', type: 'info' },
+                { text: '🏆 Turma 9B está a 50 pontos de vocês!', type: 'warning' },
+                { text: '⚠️ Pedro está com baixa frequência.', type: 'danger' },
+                { text: '🎉 Você completou 5 metas este mês!', type: 'achievement' },
+            ];
+            const random = messages[Math.floor(Math.random() * messages.length)];
+            addNotification(random.text, random.type);
+        }
+
+        function acaoRapida() {
+            const bonus = Math.floor(Math.random() * 25) + 5;
+            AppState.totalCoins += bonus;
+            addNotification(`⚡ +${bonus} Q$ por engajamento!`, 'success');
+            updateCoins();
+            soltarConfetes();
+
+            AppState.students.forEach(s => s.online = Math.random() > 0.3);
+            renderOnlineStudents();
+
+            if (Math.random() > 0.7) {
+                const locked = AppState.badges.filter(b => !b.unlocked);
+                if (locked.length > 0) {
+                    const rb = locked[Math.floor(Math.random() * locked.length)];
+                    rb.unlocked = true;
+                    renderBadges();
+                    addNotification(`🏅 "${rb.name}" desbloqueada!`, 'achievement');
+                }
+            }
+        }
+
+        function gerarRelatorioGeral() {
+            if (AppState.currentUser.profile === 'student') {
+                const student = AppState.students.find(s => s.name === AppState.currentUser.name) || AppState.students[0];
+                abrirRelatorioAluno(student.id);
+                return;
+            }
+
+            const online = AppState.students.filter(s => s.online).length;
+            const completed = AppState.goals.filter(g => g.progress === 100).length;
+
+            alert(
+                `📄 RELATÓRIO GERAL\n\n` +
+                `👤 ${AppState.currentUser.name}\n` +
+                `📅 ${new Date().toLocaleDateString()}\n` +
+                `━━━━━━━━━━━━━━━━━━\n` +
+                `📊 MÉTRICAS\n` +
+                `• Alunos: ${AppState.students.length} (${online} online)\n` +
+                `• Moedas: ${AppState.totalCoins} Q$\n` +
+                `• Metas ativas: ${AppState.goals.length}\n` +
+                `• Metas concluídas: ${completed}\n` +
+                `• Medalhas: ${AppState.badges.filter(b=>b.unlocked).length}/${AppState.badges.length}\n` +
+                `━━━━━━━━━━━━━━━━━━\n` +
+                `🏆 TOP 3\n` +
+                `${AppState.students.sort((a,b)=>b.points-a.points).slice(0,3).map((s,i)=>`${i+1}º ${s.name} - ${s.points} Q$`).join('\n')}`
+            );
+
+            addNotification('📄 Relatório geral baixado', 'success');
+        }
+
+        function verificarMedalhas() {
+            const totalGoals = AppState.goals.length;
+            const totalCoins = AppState.totalCoins;
+            let novas = 0;
+
+            const hasMath = AppState.goals.some(g => g.subject === 'Matemática' && g.progress === 100);
+            const mathB = AppState.badges.find(b => b.id === 1);
+            if (hasMath && mathB && !mathB.unlocked) { mathB.unlocked = true;
+                novas++; }
+
+            const hasRead = AppState.goals.some(g => g.subject === 'Português' && g.progress === 100);
+            const readB = AppState.badges.find(b => b.id === 2);
+            if (hasRead && readB && !readB.unlocked) { readB.unlocked = true;
+                novas++; }
+
+            const fenixB = AppState.badges.find(b => b.id === 11);
+            if (totalCoins > 500 && fenixB && !fenixB.unlocked) { fenixB.unlocked = true;
+                novas++; }
+
+            const expB = AppState.badges.find(b => b.id === 12);
+            if (totalGoals > 5 && expB && !expB.unlocked) { expB.unlocked = true;
+                novas++; }
+
+            if (novas > 0) {
+                renderBadges();
+                addNotification(`🏅 ${novas} nova(s) medalha(s)!`, 'achievement');
+                soltarConfetes();
+            }
+        }
+
+        // ================================================================
+        // 6. CONFETES
+        // ================================================================
+        function soltarConfetes() {
+            const emojis = ['🎉', '🌟', '⭐', '✨', '🎊', '💫', '🏆', '👏'];
+            for (let i = 0; i < 18; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'confetti';
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 22 + 16) + 'px';
+                    el.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 3200);
+                }, i * 70);
+            }
+        }
+
+        // ================================================================
+        // 7. LOGIN/LOGOUT
+        // ================================================================
+
+        function handleLogin(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('loginName').value.trim();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const profile = document.getElementById('loginProfile').value;
+
+            const errorEl = document.getElementById('loginError');
+
+            if (!name || !email || !password || !profile) {
+                errorEl.style.display = 'block';
+                errorEl.textContent = '⚠️ Preencha todos os campos!';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorEl.style.display = 'block';
+                errorEl.textContent = '⚠️ Senha: mínimo 6 caracteres!';
+                return;
+            }
+
+            errorEl.style.display = 'none';
+
+            AppState.currentUser = {
+                name,
+                email,
+                profile,
+                avatar: profile === 'student' ? '🎓' : profile === 'teacher' ? '👨‍🏫' : '⚙️'
+            };
+
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('appContainer').classList.add('active');
+
+            updateUserProfile();
+            updateCoins();
+            renderAll();
+
+            const welcome = profile === 'student' ? '🎓 Bem-vindo ao EduQuest!' :
+                profile === 'teacher' ? '👨‍🏫 Bem-vindo, Professor!' :
+                '⚙️ Bem-vindo, Admin!';
+
+            addNotification(`👋 ${welcome}`, 'success');
+
+            if (profile === 'admin') {
+                AppState.totalCoins += 100;
+                updateCoins();
+                addNotification('⚙️ +100 Q$ de bônus Admin!', 'achievement');
+            }
+
+            startAutoUpdates();
+        }
+
+        function handleLogout() {
+            if (confirm('Sair da plataforma?')) {
+                document.getElementById('appContainer').classList.remove('active');
+                document.getElementById('loginContainer').style.display = 'flex';
+                document.getElementById('loginForm').reset();
+                document.getElementById('loginError').style.display = 'none';
+                document.getElementById('notificationsContainer').innerHTML = `
+                            <div class="empty-notif">
+                                <span class="empty-icon">🔕</span>
+                                <span class="empty-text">Nenhuma notificação</span>
+                            </div>
+                        `;
+
+                if (window._autoUpdateInterval) clearInterval(window._autoUpdateInterval);
+                if (window._notifInterval) clearInterval(window._notifInterval);
+
+                AppState.currentUser = { name: '', email: '', profile: '', avatar: '👤' };
+                AppState.notifications = [];
+                updateNotifBadge();
+                fecharModal();
+            }
+        }
+
+        // ================================================================
+        // 8. ATUALIZAÇÕES AUTOMÁTICAS
+        // ================================================================
+
+        function startAutoUpdates() {
+            if (window._autoUpdateInterval) clearInterval(window._autoUpdateInterval);
+            window._autoUpdateInterval = setInterval(() => {
+                AppState.students.forEach(s => s.online = Math.random() > 0.35);
+                renderOnlineStudents();
+            }, 15000);
+
+            if (window._notifInterval) clearInterval(window._notifInterval);
+            window._notifInterval = setInterval(() => {
+                if (Math.random() > 0.6) simularNotificacao();
+            }, 30000);
+
+            setInterval(() => {
+                AppState.students.forEach(s => {
+                    if (Math.random() > 0.7) s.points += Math.floor(Math.random() * 5) + 1;
+                });
+                renderRankings();
+            }, 60000);
+        }
+
+        // ================================================================
+        // 9. RENDER ALL
+        // ================================================================
+
+        function renderAll() {
+            renderOnlineStudents();
+            renderGoals();
+            renderRankings();
+            renderBadges();
+            renderShop();
+            updateCoins();
+            updateUserProfile();
+            renderNotifications();
+            updateNotifBadge();
+        }
+
+        // ================================================================
+        // 10. EXPOR FUNÇÕES
+        // ================================================================
+
+        window.handleLogin = handleLogin;
+        window.handleLogout = handleLogout;
+        window.atualizarProgresso = atualizarProgresso;
+        window.concluirMeta = concluirMeta;
+        window.removerMeta = removerMeta;
+        window.criarMeta = criarMeta;
+        window.comprarItem = comprarItem;
+        window.ajustarAtividade = ajustarAtividade;
+        window.simularCheckin = simularCheckin;
+        window.simularPresencaAleatoria = simularPresencaAleatoria;
+        window.simularNotificacao = simularNotificacao;
+        window.acaoRapida = acaoRapida;
+        window.gerarRelatorioGeral = gerarRelatorioGeral;
+        window.abrirRelatorioAluno = abrirRelatorioAluno;
+        window.fecharModal = fecharModal;
+        window.gerarRelatorioIndividual = gerarRelatorioIndividual;
+        window.removerNotificacao = removerNotificacao;
+        window.limparNotificacoes = limparNotificacoes;
+        window.soltarConfetes = soltarConfetes;
+        window.verificarMedalhas = verificarMedalhas;
+
+        // ================================================================
+        // 11. INICIALIZAÇÃO
+        // ================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('appContainer').classList.remove('active');
+
+            document.getElementById('loginForm').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleLogin(e);
+            });
+
+            // Notificações iniciais de exemplo
+            setTimeout(() => {
+                addNotification('🎉 Bem-vindo ao EduQuest! Explore a plataforma!', 'achievement');
+                setTimeout(() => {
+                    addNotification('📚 Complete suas metas para ganhar moedas!', 'info');
+                }, 800);
+                setTimeout(() => {
+                    addNotification('🏆 Turma 9A lidera o ranking!', 'success');
+                }, 1600);
+            }, 300);
+
+            // Fechar modal clicando fora
+            document.getElementById('studentModal').addEventListener('click', (e) => {
+                if (e.target === document.getElementById('studentModal')) fecharModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') fecharModal();
+            });
+        });
+    </script>
+
+</body>
+</html>
